@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m venv .venv)",
+      "Bash(.venv/Scripts/python.exe -m pip install --quiet --upgrade pip)",
+      "Bash(.venv/Scripts/python.exe -m pip install --quiet -r requirements.txt)",
+      "Bash(.venv/Scripts/python.exe -c \"import fastapi, sqlalchemy, jose, passlib; print\\('deps ok'\\)\")",
+      "Bash(cp \"C:/Users/KARISHMA SHAIK/Desktop/EMP_MAN/backend/.env.example\" \"C:/Users/KARISHMA SHAIK/Desktop/EMP_MAN/backend/.env\")",
+      "Bash(.venv/Scripts/python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000)",
+      "Bash(npm install:*)"
+    ]
+  }
+}

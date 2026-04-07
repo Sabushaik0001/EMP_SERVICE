@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* LIGHT — soft luminous neon on white */
+    --background: 240 30% 99%;
+    --foreground: 240 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 25% 12%;
+
+    --muted: 240 15% 95%;
+    --muted-foreground: 240 10% 40%;
+
+    --primary: 286 100% 55%;            /* neon magenta */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 192 95% 48%;           /* neon cyan */
+    --secondary-foreground: 240 25% 10%;
+
+    --accent: 268 85% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 90% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 88%;
+    --input: 240 15% 92%;
+    --ring: 286 100% 60%;
+
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    /* DARK — full neon on deep space */
+    --background: 240 35% 5%;
+    --foreground: 240 20% 96%;
+
+    --card: 240 30% 8%;
+    --card-foreground: 240 20% 96%;
+
+    --muted: 240 20% 14%;
+    --muted-foreground: 240 15% 65%;
+
+    --primary: 312 100% 62%;            /* hot magenta */
+    --primary-foreground: 240 35% 6%;
+
+    --secondary: 188 100% 55%;          /* electric cyan */
+    --secondary-foreground: 240 35% 6%;
+
+    --accent: 268 100% 70%;             /* violet */
+    --accent-foreground: 240 35% 6%;
+
+    --destructive: 0 95% 62%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 25% 18%;
+    --input: 240 25% 16%;
+    --ring: 312 100% 65%;
+  }
+
+  * { @apply border-border; }
+
+  html, body, #root { height: 100%; }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(1200px 600px at 10% -10%, hsl(var(--primary) / 0.15), transparent 60%),
+      radial-gradient(900px 500px at 110% 10%, hsl(var(--secondary) / 0.15), transparent 60%),
+      radial-gradient(800px 500px at 50% 120%, hsl(var(--accent) / 0.12), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection { background: hsl(var(--primary) / 0.35); color: hsl(var(--foreground)); }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.35);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.6); }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/60 backdrop-blur-xl border border-white/10;
+  }
+  .neon-text {
+    text-shadow:
+      0 0 8px hsl(var(--primary) / 0.55),
+      0 0 24px hsl(var(--primary) / 0.35);
+  }
+  .neon-text-cyan {
+    color: hsl(var(--secondary));
+    text-shadow:
+      0 0 8px hsl(var(--secondary) / 0.55),
+      0 0 22px hsl(var(--secondary) / 0.35);
+  }
+  .neon-border {
+    box-shadow:
+      0 0 0 1px hsl(var(--ring) / 0.45),
+      0 0 24px -2px hsl(var(--ring) / 0.55);
+  }
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(
+      90deg,
+      hsl(var(--primary)),
+      hsl(var(--accent)),
+      hsl(var(--secondary))
+    );
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+    background-size: 36px 36px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+  .btn-glow:hover {
+    box-shadow: 0 0 0 1px hsl(var(--ring) / 0.6), 0 0 28px -2px hsl(var(--ring) / 0.85);
+  }
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--primary) / 0.18),
+      transparent
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2.4s linear infinite;
+  }
+}
